@@ -1,6 +1,6 @@
-# Command-4
+# Nab - Screenshot shortcuts
 
-A small GNOME Shell extension that brings the macOS screenshot shortcuts to
+Nab is a small GNOME Shell extension that brings the macOS screenshot shortcuts to
 GNOME's built-in screenshot tool.
 
 | Shortcut | What it does |
@@ -30,22 +30,29 @@ GNOME Shell 51.
 
 ## Install
 
+### From extensions.gnome.org
+
+Search for "Nab" in the Extension Manager app or on
+[extensions.gnome.org](https://extensions.gnome.org) and switch it on.
+
+### From source
+
 Clone the repository, compile the settings schema, and link the checkout into
 your extensions folder:
 
 ```sh
-git clone <repository-url> command-4
-cd command-4
+git clone https://github.com/auniverseaway/nab.git
+cd nab
 glib-compile-schemas schemas/
 mkdir -p ~/.local/share/gnome-shell/extensions
-ln -s "$PWD" ~/.local/share/gnome-shell/extensions/command-4@local
+ln -s "$PWD" ~/.local/share/gnome-shell/extensions/nab@auniverseaway.github.io
 ```
 
 GNOME Shell only discovers new extensions when it starts. On Wayland that means
 logging out and back in. Then enable the extension:
 
 ```sh
-gnome-extensions enable command-4@local
+gnome-extensions enable nab@auniverseaway.github.io
 ```
 
 ## Changing the shortcuts
@@ -54,7 +61,7 @@ Open the extension's settings, from the Extensions or Extension Manager app or
 with:
 
 ```sh
-gnome-extensions prefs command-4@local
+gnome-extensions prefs nab@auniverseaway.github.io
 ```
 
 Select a shortcut and press the new combination. Backspace disables a
@@ -70,15 +77,15 @@ spreadsheet apps (number, currency and percent formatting).
 ## Troubleshooting
 
 ```sh
-gnome-extensions info command-4@local
-journalctl --user -b -g Command-4
+gnome-extensions info nab@auniverseaway.github.io
+journalctl --user -b -g Nab
 ```
 
 ## Uninstall
 
 ```sh
-gnome-extensions disable command-4@local
-rm ~/.local/share/gnome-shell/extensions/command-4@local
+gnome-extensions disable nab@auniverseaway.github.io
+rm ~/.local/share/gnome-shell/extensions/nab@auniverseaway.github.io
 ```
 
 ## Compatibility
@@ -88,3 +95,15 @@ and its area selector. These can
 change between major GNOME releases, so after an upgrade, check them against
 the new `screenshot.js` and add the new version to `shell-version` in
 `metadata.json`.
+
+## Releasing
+
+Build the zip to upload to extensions.gnome.org:
+
+```sh
+gnome-extensions pack --force --extra-source=LICENSE .
+```
+
+## License
+
+GPL-2.0-or-later. See [LICENSE](LICENSE).

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 import Adw from 'gi://Adw';
 import Gdk from 'gi://Gdk';
 import Gtk from 'gi://Gtk';
@@ -66,7 +68,7 @@ export function shortcutLabel(accels) {
     return ok ? Gtk.accelerator_get_label(keyval, mods) : accels[0];
 }
 
-export default class Command4Preferences extends ExtensionPreferences {
+export default class NabPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         const settings = this.getSettings();
 

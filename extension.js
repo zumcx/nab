@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 import Clutter from 'gi://Clutter';
 import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';
@@ -33,7 +35,7 @@ const OFFSCREEN = -1000;
 //
 // This reaches into private members of Main.screenshotUI and its area
 // selector; re-check them against screenshot.js on major GNOME releases.
-export default class Command4Extension extends Extension {
+export default class NabExtension extends Extension {
     enable() {
         this._armed = false;
         this._dragging = false;
@@ -75,6 +77,10 @@ export default class Command4Extension extends Extension {
         Main.wm.removeKeybinding(OPEN_SELECTION);
         Main.wm.removeKeybinding(OPEN_UI);
 
+        // Closing a Mac session destroys the window thumbnails we connected
+        // to and emits 'closed', which disarms us.
+        if (this._armed)
+            Main.screenshotUI.close(true);
         this._disarm();
 
         const ui = Main.screenshotUI;
@@ -95,13 +101,13 @@ export default class Command4Extension extends Extension {
 
             await captureScreenshot(content.get_texture(), null, 1, null);
         } catch (e) {
-            logError(e, 'Command-4: error capturing screenshot');
+            logError(e, 'Nab: error capturing screenshot');
         }
     }
 
     _openStock() {
         Main.screenshotUI.open().catch(err =>
-            logError(err, 'Command-4: error opening the screenshot UI'));
+            logError(err, 'Nab: error opening the screenshot UI'));
     }
 
     _openMacSession() {
@@ -126,7 +132,7 @@ export default class Command4Extension extends Extension {
                 this._disarm();
         }).catch(err => {
             this._disarm();
-            logError(err, 'Command-4: error opening the screenshot UI');
+            logError(err, 'Nab: error opening the screenshot UI');
         });
     }
 
@@ -214,7 +220,7 @@ export default class Command4Extension extends Extension {
             return;
 
         ui._onCaptureButtonClicked().catch(err =>
-            logError(err, 'Command-4: error capturing screenshot'));
+            logError(err, 'Nab: error capturing screenshot'));
     }
 
     _onDragStarted() {

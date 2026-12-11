@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <schema id="org.gnome.shell.extensions.command-4" path="/org/gnome/shell/extensions/command-4/">
+  <schema id="org.gnome.shell.extensions.nab" path="/org/gnome/shell/extensions/nab/">
     <key name="screenshot-screen" type="as">
       <default>['&lt;Control&gt;&lt;Shift&gt;3']</default>
       <summary>Take a screenshot of the whole screen immediately</summary>

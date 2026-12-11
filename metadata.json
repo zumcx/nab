@@ -1,9 +1,10 @@
 {
-  "uuid": "command-4@local",
-  "name": "Command-4",
-  "description": "macOS-style screenshot shortcuts for the built-in screenshot tool: Ctrl+Shift+3 captures the screen, Ctrl+Shift+4 selects an area (Space switches to window mode), Ctrl+Shift+5 opens the tool.",
+  "uuid": "nab@auniverseaway.github.io",
+  "name": "Nab - Screenshot shortcuts",
+  "description": "macOS-style shortcuts for the built-in screenshot tool.\n\n* Ctrl+Shift+3 captures the whole screen immediately.\n* Ctrl+Shift+4 starts a selection: drag an area and it is captured on release, or press Space and click a window.\n* Ctrl+Shift+5 opens the screenshot tool.\n\nThe shortcuts can be changed in the extension's settings. As with the built-in tool, every screenshot is saved to Pictures/Screenshots and copied to the clipboard.",
   "shell-version": [
     "51"
   ],
-  "settings-schema": "org.gnome.shell.extensions.command-4"
+  "url": "https://github.com/auniverseaway/nab",
+  "settings-schema": "org.gnome.shell.extensions.nab"
 }
