@@ -5,6 +5,8 @@
 Nab is a small GNOME Shell extension that brings the macOS screenshot shortcuts to
 GNOME's built-in screenshot tool.
 
+<img src="screenshots/nab-screenshot.png" alt="Nab in Extension Manager, with its settings showing the three shortcuts" width="720">
+
 | Shortcut | What it does |
 |---|---|
 | **Ctrl+Shift+3** | Captures the whole screen immediately (all monitors, in one image), like `Shift+Print`. |
