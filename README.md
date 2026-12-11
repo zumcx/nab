@@ -3,6 +3,8 @@
 A small GNOME Shell extension that brings the macOS window-screenshot habit to
 GNOME's built-in screenshot tool.
 
+- **Ctrl+Shift+3** captures the whole screen immediately (all monitors, in one
+  image), like `Shift+Print`.
 - **Ctrl+Shift+4** opens the screenshot tool in area-selection mode, whatever
   mode it was last left in.
 - **Space** then switches to window mode; click a window to capture it. Press
@@ -39,17 +41,17 @@ gnome-extensions enable command-4@local
 
 ## Changing the shortcut
 
-The shortcut is stored in the extension's own settings schema. Run this from
-the checkout:
+The shortcuts are stored in the extension's own settings schema, under the
+keys `screenshot-screen` and `open-selection`. Run this from the checkout:
 
 ```sh
 gsettings --schemadir schemas set org.gnome.shell.extensions.command-4 \
     open-selection "['<Control><Shift>4']"
 ```
 
-Note that the shell grabs the shortcut globally, so applications no longer
-receive it. With the default, that affects Ctrl+Shift+4 in spreadsheet apps
-(currency formatting).
+Note that the shell grabs the shortcuts globally, so applications no longer
+receive them. With the defaults, that affects Ctrl+Shift+3 and Ctrl+Shift+4 in
+spreadsheet apps (number and currency formatting).
 
 ## Troubleshooting
 

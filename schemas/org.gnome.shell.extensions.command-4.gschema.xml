@@ -5,5 +5,9 @@
       <default>['&lt;Control&gt;&lt;Shift&gt;4']</default>
       <summary>Open the screenshot tool in area-selection mode</summary>
     </key>
+    <key name="screenshot-screen" type="as">
+      <default>['&lt;Control&gt;&lt;Shift&gt;3']</default>
+      <summary>Take a screenshot of the whole screen immediately</summary>
+    </key>
   </schema>
 </schemalist>

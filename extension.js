@@ -4,12 +4,17 @@ import Shell from 'gi://Shell';
 
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import {captureScreenshot} from 'resource:///org/gnome/shell/ui/screenshot.js';
 
-const KEYBINDING = 'open-selection';
+const OPEN_SELECTION = 'open-selection';
+const SCREENSHOT_SCREEN = 'screenshot-screen';
 
-// macOS-style screenshot shortcut for GNOME's built-in screenshot tool.
+// macOS-style screenshot shortcuts for GNOME's built-in screenshot tool.
 //
-// The shortcut opens the tool forced into area-selection mode. While the tool
+// One shortcut captures the whole screen immediately, the same way the
+// shell's own Shift+Print does.
+//
+// The other opens the tool forced into area-selection mode. While the tool
 // was opened that way, Space switches between window mode and area selection
 // instead of capturing. Opening the tool any other way (Print) is untouched.
 //
@@ -22,15 +27,24 @@ export default class Command4Extension extends Extension {
 
         const ui = Main.screenshotUI;
 
+        const modes = Shell.ActionMode.ALL & ~(
+            Shell.ActionMode.LOGIN_SCREEN |
+            Shell.ActionMode.LOCK_SCREEN |
+            Shell.ActionMode.UNLOCK_SCREEN);
+
         Main.wm.addKeybinding(
-            KEYBINDING,
+            OPEN_SELECTION,
             this._settings,
             Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,
-            Shell.ActionMode.ALL & ~(
-                Shell.ActionMode.LOGIN_SCREEN |
-                Shell.ActionMode.LOCK_SCREEN |
-                Shell.ActionMode.UNLOCK_SCREEN),
+            modes,
             () => this._open());
+
+        Main.wm.addKeybinding(
+            SCREENSHOT_SCREEN,
+            this._settings,
+            Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,
+            modes,
+            () => this._screenshotScreen());
 
         // Capture phase, so Space is intercepted no matter which child of the
         // screenshot UI holds key focus.
@@ -42,7 +56,8 @@ export default class Command4Extension extends Extension {
     }
 
     disable() {
-        Main.wm.removeKeybinding(KEYBINDING);
+        Main.wm.removeKeybinding(OPEN_SELECTION);
+        Main.wm.removeKeybinding(SCREENSHOT_SCREEN);
 
         const ui = Main.screenshotUI;
         if (this._capturedId)
@@ -70,6 +85,17 @@ export default class Command4Extension extends Extension {
             this._armed = false;
             logError(err, 'Command-4: error opening the screenshot UI');
         });
+    }
+
+    async _screenshotScreen() {
+        try {
+            const shooter = new Shell.Screenshot();
+            const [content] = await shooter.screenshot_stage_to_content();
+
+            await captureScreenshot(content.get_texture(), null, 1, null);
+        } catch (e) {
+            logError(e, 'Command-4: error capturing screenshot');
+        }
     }
 
     _onCapturedEvent(event) {
