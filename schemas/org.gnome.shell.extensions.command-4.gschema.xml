@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.command-4" path="/org/gnome/shell/extensions/command-4/">
+    <key name="open-selection" type="as">
+      <default>['&lt;Control&gt;&lt;Shift&gt;4']</default>
+      <summary>Open the screenshot tool in area-selection mode</summary>
+    </key>
+  </schema>
+</schemalist>
