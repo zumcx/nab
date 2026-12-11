@@ -1,10 +1,10 @@
 {
-  "uuid": "nab@auniverseaway.github.io",
+  "uuid": "nab@zumcx.github.io",
   "name": "Nab - Screenshot shortcuts",
   "description": "macOS-style shortcuts for the built-in screenshot tool.\n\n* Ctrl+Shift+3 captures the whole screen immediately.\n* Ctrl+Shift+4 starts a selection: drag an area and it is captured on release, or press Space and click a window.\n* Ctrl+Shift+5 opens the screenshot tool.\n\nThe shortcuts can be changed in the extension's settings. As with the built-in tool, every screenshot is saved to Pictures/Screenshots and copied to the clipboard.",
   "shell-version": [
     "51"
   ],
-  "url": "https://github.com/auniverseaway/nab",
+  "url": "https://github.com/zumcx/nab",
   "settings-schema": "org.gnome.shell.extensions.nab"
 }

@@ -41,18 +41,18 @@ Clone the repository, compile the settings schema, and link the checkout into
 your extensions folder:
 
 ```sh
-git clone https://github.com/auniverseaway/nab.git
+git clone https://github.com/zumcx/nab.git
 cd nab
 glib-compile-schemas schemas/
 mkdir -p ~/.local/share/gnome-shell/extensions
-ln -s "$PWD" ~/.local/share/gnome-shell/extensions/nab@auniverseaway.github.io
+ln -s "$PWD" ~/.local/share/gnome-shell/extensions/nab@zumcx.github.io
 ```
 
 GNOME Shell only discovers new extensions when it starts. On Wayland that means
 logging out and back in. Then enable the extension:
 
 ```sh
-gnome-extensions enable nab@auniverseaway.github.io
+gnome-extensions enable nab@zumcx.github.io
 ```
 
 ## Changing the shortcuts
@@ -61,7 +61,7 @@ Open the extension's settings, from the Extensions or Extension Manager app or
 with:
 
 ```sh
-gnome-extensions prefs nab@auniverseaway.github.io
+gnome-extensions prefs nab@zumcx.github.io
 ```
 
 Select a shortcut and press the new combination. Backspace disables a
@@ -77,15 +77,15 @@ spreadsheet apps (number, currency and percent formatting).
 ## Troubleshooting
 
 ```sh
-gnome-extensions info nab@auniverseaway.github.io
+gnome-extensions info nab@zumcx.github.io
 journalctl --user -b -g Nab
 ```
 
 ## Uninstall
 
 ```sh
-gnome-extensions disable nab@auniverseaway.github.io
-rm ~/.local/share/gnome-shell/extensions/nab@auniverseaway.github.io
+gnome-extensions disable nab@zumcx.github.io
+rm ~/.local/share/gnome-shell/extensions/nab@zumcx.github.io
 ```
 
 ## Compatibility
