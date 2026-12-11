@@ -1,3 +1,5 @@
+<img src="icons/nab-256.png" alt="Nab icon" width="96" height="96">
+
 # Nab - Screenshot shortcuts
 
 Nab is a small GNOME Shell extension that brings the macOS screenshot shortcuts to
