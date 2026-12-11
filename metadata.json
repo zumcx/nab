@@ -1,7 +1,9 @@
 {
   "uuid": "command-4@local",
   "name": "Command-4",
-  "description": "Ctrl+Shift+4 opens the screenshot tool in area-selection mode; Space then toggles window mode, like macOS.",
-  "shell-version": ["51"],
+  "description": "macOS-style screenshot shortcuts for the built-in screenshot tool: Ctrl+Shift+3 captures the screen, Ctrl+Shift+4 selects an area (Space switches to window mode), Ctrl+Shift+5 opens the tool.",
+  "shell-version": [
+    "51"
+  ],
   "settings-schema": "org.gnome.shell.extensions.command-4"
 }

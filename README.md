@@ -1,19 +1,28 @@
 # Command-4
 
-A small GNOME Shell extension that brings the macOS window-screenshot habit to
+A small GNOME Shell extension that brings the macOS screenshot shortcuts to
 GNOME's built-in screenshot tool.
 
-- **Ctrl+Shift+3** captures the whole screen immediately (all monitors, in one
-  image), like `Shift+Print`.
-- **Ctrl+Shift+4** opens the screenshot tool in area-selection mode, whatever
-  mode it was last left in.
-- **Space** then switches to window mode; click a window to capture it. Press
-  Space again to go back to area selection.
-- **Enter** captures, as usual.
+| Shortcut | What it does |
+|---|---|
+| **Ctrl+Shift+3** | Captures the whole screen immediately (all monitors, in one image), like `Shift+Print`. |
+| **Ctrl+Shift+4** | Starts a selection: drag an area and it is captured when you release. |
+| **Ctrl+Shift+5** | Opens the screenshot tool, like `Print`. |
 
-The Space override only applies when the tool was opened with Ctrl+Shift+4.
-Opened any other way (for example with `Print`), the tool behaves exactly as
-stock GNOME does.
+After Ctrl+Shift+4:
+
+- The screen dims with a crosshair and no leftover rectangle. Drag to select;
+  releasing the mouse captures the area. A click without a drag does nothing.
+- **Space** switches to window mode; click a window to capture it. Press Space
+  again to go back to area selection.
+- **Esc** cancels.
+
+Every capture is copied to the clipboard and saved to `Pictures/Screenshots`,
+as GNOME always does.
+
+These behaviours only apply when the tool was opened with Ctrl+Shift+4. Opened
+any other way, the tool behaves exactly as stock GNOME does, and the selection
+rectangle it remembers between uses is left alone.
 
 ## Requirements
 
@@ -39,19 +48,24 @@ logging out and back in. Then enable the extension:
 gnome-extensions enable command-4@local
 ```
 
-## Changing the shortcut
+## Changing the shortcuts
 
-The shortcuts are stored in the extension's own settings schema, under the
-keys `screenshot-screen` and `open-selection`. Run this from the checkout:
+Open the extension's settings, from the Extensions or Extension Manager app or
+with:
 
 ```sh
-gsettings --schemadir schemas set org.gnome.shell.extensions.command-4 \
-    open-selection "['<Control><Shift>4']"
+gnome-extensions prefs command-4@local
 ```
 
-Note that the shell grabs the shortcuts globally, so applications no longer
-receive them. With the defaults, that affects Ctrl+Shift+3 and Ctrl+Shift+4 in
-spreadsheet apps (number and currency formatting).
+Select a shortcut and press the new combination. Backspace disables a
+shortcut, and the undo button puts the default back. Changes apply
+immediately. A combination that GNOME is already using (including this
+extension's own current shortcuts) is acted on by the shell rather than
+recorded, so free it first.
+
+The shell takes the shortcuts over everywhere, so applications no longer
+receive them. With the defaults, that affects Ctrl+Shift+3, 4 and 5 in
+spreadsheet apps (number, currency and percent formatting).
 
 ## Troubleshooting
 
@@ -70,7 +84,7 @@ rm ~/.local/share/gnome-shell/extensions/command-4@local
 ## Compatibility
 
 The extension relies on private members of the shell's screenshot UI
-(`_selectionButton`, `_windowButton`, `_screencastInProgress`). These can
+and its area selector. These can
 change between major GNOME releases, so after an upgrade, check them against
 the new `screenshot.js` and add the new version to `shell-version` in
 `metadata.json`.

@@ -1,13 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
   <schema id="org.gnome.shell.extensions.command-4" path="/org/gnome/shell/extensions/command-4/">
-    <key name="open-selection" type="as">
-      <default>['&lt;Control&gt;&lt;Shift&gt;4']</default>
-      <summary>Open the screenshot tool in area-selection mode</summary>
-    </key>
     <key name="screenshot-screen" type="as">
       <default>['&lt;Control&gt;&lt;Shift&gt;3']</default>
       <summary>Take a screenshot of the whole screen immediately</summary>
+    </key>
+    <key name="open-selection" type="as">
+      <default>['&lt;Control&gt;&lt;Shift&gt;4']</default>
+      <summary>Select an area or a window to capture, macOS style</summary>
+    </key>
+    <key name="open-ui" type="as">
+      <default>['&lt;Control&gt;&lt;Shift&gt;5']</default>
+      <summary>Open the screenshot tool</summary>
     </key>
   </schema>
 </schemalist>
